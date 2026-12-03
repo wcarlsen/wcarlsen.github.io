@@ -11,7 +11,7 @@ It is November, less sun, cold weather and freezing temperatures are upon us (at
 
 ### How to add snowfall to Mkdocs
 
-Adding snowfall is pretty straight forward. Pick your favorite snowfall Javascript package and add it under the `extra_javascript` section in your Mkdocs configuration file `mkdocs.yaml`. I have chooosen [magic-snowflakes](https://www.npmjs.com/package/magic-snowflakes), but you do you. Magic-snowflake can be setup in two ways, one without settings and one with. I will show you both in case beatiful customization is needed.
+Adding snowfall is pretty straight forward. Pick your favorite snowfall Javascript package and add it under the `extra_javascript` section in your Mkdocs configuration file `mkdocs.yaml`. I have choosen [magic-snowflakes](https://www.npmjs.com/package/magic-snowflakes), but you do you. Magic-snowflake can be setup in two ways, one without settings and one with. I will show you both in case beatiful customization is needed.
 
 ![mkdocs-snowfall](../assets/images/mkdocs-snowfall.png)
 
