@@ -15,7 +15,7 @@
       devShells = {
         default = pkgs.mkShell {
           buildInputs = with pkgs; [
-            python314Packages.zensical
+            zensical
             pngquant
           ];
         };
