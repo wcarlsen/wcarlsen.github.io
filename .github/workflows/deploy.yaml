@@ -4,7 +4,8 @@ on:
     branches:
       - main
     paths-ignore:
-      - .github/workflows/*
+      - .github/workflows/build.yaml
+      - .github/workflows/renovate.yaml
       - .gitignore
       - .pre-commit-config.yaml
       - iac/*
