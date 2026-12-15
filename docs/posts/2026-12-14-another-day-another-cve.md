@@ -48,3 +48,36 @@ Since the AWS endpoint can only be overwritten in the controller, this should ba
 If you where to use a provider with a configurable endpoint, I would advise to also do validation on the endpoint used in the spec if possible.
 
 Lastly we also need to make sure we do not have any violation already present in our clusters.
+
+### Our solution (part 2)
+
+We later found out that we also needed to add a block for `ClusterGenerator` and `VaultDynnamicSecret` resources, so we also added this
+
+```yaml
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: deny-vaultdynamicsecret-vap
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ["generators.external-secrets.io"]
+        apiVersions: ["v1alpha1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["vaultdynamicsecrets", "clustergenerators"]
+  validations:
+    - expression: >-
+        request.resource.resource == 'clustergenerators' && object.spec.kind != 'VaultDynamicSecret'
+      message: >-
+        VaultDynamicSecret generators are not allowed, including through ClusterGenerators.
+
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: deny-vaultdynamicsecret-vap
+spec:
+  policyName: deny-vaultdynamicsecret-vap
+  validationActions: ["Deny"]
+```
