@@ -24,7 +24,7 @@ repos:
           - --disable
           - MD013
   - repo: https://github.com/kamadorueda/alejandra
-    rev: 5.0.0
+    rev: 6.0.1
     hooks:
       - id: alejandra-system
   - repo: https://github.com/fidgetingbits/pre-commit-statix
